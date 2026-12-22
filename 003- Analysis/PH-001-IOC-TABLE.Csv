@@ -1,0 +1,6 @@
+Case ID,Indicator Type,Indicator Value,Evidence Source,Assessment
+PH-001,Domain,box-review[.]example,Reply-To and URL,Suspicious domain mismatch in simulated email
+PH-001,URL,hxxps://portal.box-review[.]example/mailbox/4812,Email Body,Suspicious external link
+PH-001,Email Address,case-4812[@]box-review[.]example,Reply-To,Different domain from visible sender
+PH-001,Email Address,bounce-4812[@]box-review[.]example,Return-Path,External envelope sender
+PH-001,IP Address,192[.]0[.]2[.]47,Received Header,Simulated sending server IP

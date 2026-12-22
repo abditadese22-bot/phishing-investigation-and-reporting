@@ -1,0 +1,168 @@
+PHISHING INVESTIGATION LOG
+
+Case ID: PH-001
+Analyst: Abdi Tadese Alemu
+Environment: Simulated Security Lab
+Investigation Status: Simulated Analysis Complete
+Final Verdict: Likely Phishing
+Attack Type: IT Service Desk Impersonation
+Confidence Level: High
+Severity: Medium (Provisional)
+User Interaction: Unknown
+Account Compromise: Unconfirmed
+Response: Recommendations Provided 
+SENDER IDENTITY ANALYSIS
+Display Name: Kijani IT Service Desk
+From Address: support@kijani.example
+Reply-To Address: case-4812@box-review.example
+Finding:
+The From and Reply-To domains do not match.
+Replies would be directed to an external domain.
+Assessment:
+Suspicious indicator of potential impersonation.
+Further investigation is required to establish
+whether the external domain is authorized.
+EMAIL AUTHENTICATION ANALYSIS
+Status at initial Review: Under Investigation
+
+SPF (Sender Policy Framework)
+
+Result: PASS
+Authenticated Domain: box-review.example
+Visible From Domain: kijani.example
+SPF Alignment: FAILED
+
+Finding:
+SPF passed for the envelope sender domain.
+However, this domain does not align with
+the visible From domain.
+
+Assessment:
+The SPF result does not authenticate the
+claimed sender's domain. Further authentication
+analysis is required.
+DKIM (DomainKeys Identified Mail)
+
+Result: NONE
+Digital Signature: Absent
+
+Finding:
+The email contains no DKIM signature.
+
+Assessment:
+The sender's domain and message integrity
+could not be verified through DKIM.
+This finding alone is insufficient to
+confirm phishing.
+DMARC (Domain-based Message Authentication,
+Reporting and Conformance)
+
+Result: FAIL
+Policy: p=none
+Header From Domain: kijani.example
+
+Finding:
+DMARC authentication failed due to SPF
+domain misalignment and the absence of
+a DKIM signature.
+
+Assessment:
+The claimed sender domain could not be
+authenticated through SPF or DKIM.
+These findings increase the suspicion
+of potential email impersonation.
+EMAIL CONTENT AND SOCIAL ENGINEERING ANALYSIS
+Subject: Mailbox storage review due by 11:00
+Identified Techniques:
+Urgency
+The sender imposes a deadline of less than
+two hours, pressuring the recipient to act quickly.
+Fear and Intimidation
+The message threatens to suspend incoming
+emails if the recipient fails to comply.
+Authority Impersonation
+The sender claims to represent the Kijani IT
+Service Desk to establish credibility.
+Psychological Pressure
+The message claims that mailbox storage has
+reached 99% capacity.
+Assessment:
+The combination of urgency, fear and apparent
+authority suggests an attempt to manipulate
+the recipient into following the provided link.
+These indicators strengthen the suspicion
+of phishing.
+SUSPICIOUS URL ANALYSIS
+
+Analysis Method: Static URL Inspection
+
+Defanged URL:
+hxxps://portal.box-review[.]example/mailbox/4812
+
+Subdomain: portal
+Base Domain: box-review[.]example
+URL Path: /mailbox/4812
+
+Findings:
+The URL belongs to a different domain
+from the claimed sender's domain.
+
+The URL base domain matches the Reply-To
+domain identified during header analysis.
+
+The reference number 4812 appears across
+multiple email headers, the message body
+and the URL path.
+
+Assessment:
+The domain mismatch, authentication failure
+and social engineering indicators collectively
+strengthen the suspicion of phishing.
+
+The destination was not accessed during
+this analysis.
+
+RISK ASSESSMENT AND INCIDENT CLASSIFICATION
+Incident Type: Suspected Phishing
+Attack Technique: IT Service Desk Impersonation
+Phishing Likelihood: High
+Provisional Severity: Medium
+User Interaction: Unknown
+Account Compromise: Unconfirmed
+Potential Impact:
+Credential theft
+Unauthorized account access
+Exposure of sensitive information
+Severity Justification:
+Multiple phishing indicators were identified,
+including authentication failure, domain
+mismatches and social engineering techniques.
+No evidence of user interaction or successful
+compromise was available in the simulated case.
+Severity should be reassessed if additional
+evidence confirms malicious activity or impact.
+
+CONTAINMENT AND REMEDIATION RECOMMENDATIONS
+Immediate Containment:
+Advise the recipient to avoid the link.
+Determine whether the recipient interacted
+with the message or submitted credentials.
+Preserve the original email as evidence.
+Identify and quarantine confirmed malicious
+copies across affected mailboxes.
+Account Remediation:
+If credential exposure is confirmed:
+Reset the affected account password.
+Revoke active authentication sessions.
+Review suspicious sign-in activity.
+Investigate unauthorized mailbox rules.
+Verify multi-factor authentication settings.
+Preventive Measures:
+Review email authentication policies.
+Improve phishing detection controls.
+Provide security awareness training.
+Monitor for related suspicious activity.
+Implementation Status:
+Recommendations only. No live remediation
+actions were performed in this simulated lab.
+

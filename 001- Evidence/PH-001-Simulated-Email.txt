@@ -1,0 +1,31 @@
+Return-Path: <bounce-4812@box-review.example>
+Received: from outbound.box-review.example (outbound.box-review.example [192.0.2.47])
+    by mx.kijani.example with ESMTP id KJ4812
+    for <sam@kijani.example>; Tue, 22 Dec 2026 09:12:06 +0300
+Authentication-Results: mx.kijani.example;
+    spf=pass smtp.mailfrom=box-review.example;
+    dkim=none;
+    dmarc=fail (p=none) header.from=kijani.example
+From: "Kijani IT Service Desk" <support@kijani.example>
+To: "Sam" <sam@kijani.example>
+Reply-To: <case-4812@box-review.example>
+Date: Tue, 22 Dec 2026 09:12:00 +0300
+Message-ID: <4812.20261222@outbound.box-review.example>
+Subject: Mailbox storage review due by 11:00
+X-Training-Case: PH-001 (fictional message, simulated headers, disabled URL)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+[Training sample PH-001]
+
+Mailbox storage used: 99%
+Reference: 4812
+
+Incoming mail will be put on hold at 11:00 today unless you complete
+the storage review.
+
+Review mailbox storage [disabled in this sample]
+hxxps://portal.box-review[.]example/mailbox/4812
+
+Kijani IT Service Desk
